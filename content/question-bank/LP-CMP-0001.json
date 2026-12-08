@@ -1,0 +1,43 @@
+{
+  "key": "LP-CMP-0001",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "boiler-components",
+  "difficulty": "easy",
+  "stem": "What is the main job of the gage glass on a steam heating boiler?",
+  "options": [
+    {
+      "text": "To let the operator see the water level in the boiler",
+      "correct": true,
+      "rationale": "The gage glass shows the water level directly."
+    },
+    {
+      "text": "To measure the steam pressure",
+      "correct": false,
+      "rationale": "That is the job of the steam pressure gage."
+    },
+    {
+      "text": "To show the stack temperature",
+      "correct": false,
+      "rationale": "That is the job of a stack thermometer."
+    },
+    {
+      "text": "To relieve pressure if it climbs too high",
+      "correct": false,
+      "rationale": "That is the job of the safety valve."
+    }
+  ],
+  "explanation": "The gage glass (water gage glass) shows the water level inside a steam boiler, so the operator can confirm it is within the safe operating range. ASME Section IV requires steam heating boilers to have a gage glass, and the water level is one of the most important readings an operator checks.",
+  "sources": [
+    {
+      "ref": "REF-014",
+      "locator": "Part HG, Article 6: water gage glass requirement",
+      "note": "Reviewer: confirm paragraph number against the Section IV edition we hold."
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

@@ -1,19 +1,29 @@
-// Placeholder until the validation landing page (M1). Makes no claims about the official exam.
+import { EligibilityChecklist } from "@/components/landing/EligibilityChecklist";
+import { Hero } from "@/components/landing/Hero";
+import { MobileActionBar } from "@/components/landing/MobileActionBar";
+import { Pricing } from "@/components/landing/Pricing";
+import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
+import { SampleQuiz } from "@/components/landing/SampleQuiz";
+import { SiteFooter } from "@/components/landing/SiteFooter";
+import { SiteHeader } from "@/components/landing/SiteHeader";
+import { WaitlistForm } from "@/components/landing/WaitlistForm";
+import { FACTS_CHECKED_ON } from "@/config/site";
+
+// M1 validation landing page (PRODUCT_REQUIREMENTS.md, LP-1 to LP-9).
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 px-6 py-16">
-      <p className="text-sm font-medium uppercase tracking-wide text-neutral-500">In development</p>
-      <h1 className="text-3xl font-bold sm:text-4xl">
-        Practice for the New Jersey Black Seal Low Pressure boiler operator exam
-      </h1>
-      <p className="text-lg text-neutral-700">
-        Original practice questions with clear explanations and sources, organised by topic.
-      </p>
-      <p className="border-l-4 border-neutral-300 pl-4 text-sm text-neutral-600">
-        BoilerPass is an independent study aid. It is not affiliated with the New Jersey Department
-        of Labor and Workforce Development. Our questions are original practice questions, not
-        official exam questions.
-      </p>
-    </main>
+    <>
+      <SiteHeader />
+      <main className="flex-1">
+        <Hero />
+        <EligibilityChecklist checkedOn={FACTS_CHECKED_ON} />
+        <SampleQuiz />
+        <Pricing />
+        <WaitlistForm />
+      </main>
+      <SiteFooter />
+      <MobileActionBar />
+      <RevealOnScroll />
+    </>
   );
 }

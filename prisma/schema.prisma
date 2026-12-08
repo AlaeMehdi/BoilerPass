@@ -9,3 +9,44 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// ── M1: validation landing page ─────────────────────────────────────────────
+// Only the tables the landing page needs. Everything else arrives in M2.
+
+/// Someone who joined the launch list from the landing page.
+model Lead {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  /// Must be true to store a lead; consentText records exactly what they agreed to.
+  consent         Boolean
+  consentText     String
+  consentAt       DateTime
+  /// Which offer they were looking at when they signed up, if any (e.g. "question-bank", "full-prep").
+  planInterest    String?
+  licenseInterest String           @default("NJ_BLACK_SEAL_LP")
+  source          String           @default("landing")
+  utmSource       String?
+  utmMedium       String?
+  utmCampaign     String?
+  unsubscribedAt  DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  quizResults     FreeQuizResult[]
+}
+
+/// One completed free sample quiz. Anonymous unless the person later joins the list.
+model FreeQuizResult {
+  id                 String   @id @default(cuid())
+  leadId             String?
+  lead               Lead?    @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  questionKeys       String[]
+  /// { [questionKey]: selectedOptionIndex }
+  answers            Json
+  correctCount       Int
+  totalCount         Int
+  /// True when unreviewed draft questions were included (local development only).
+  includedUnreviewed Boolean  @default(false)
+  completedAt        DateTime @default(now())
+
+  @@index([leadId])
+}

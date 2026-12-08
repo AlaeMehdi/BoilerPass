@@ -1,0 +1,47 @@
+{
+  "key": "LP-REG-0003",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "new-jersey-regulations",
+  "difficulty": "medium",
+  "stem": "Under N.J.A.C. 12:90-3.10, what is the minimum monitoring required for a low pressure plant?",
+  "options": [
+    {
+      "text": "A check at least every 2 hours, around the clock",
+      "correct": false,
+      "rationale": "This 'every two hours' rule appears in NJDOL's 2010 logbook guideline, but it was replaced by the 2015 amendment to 12:90-3.10."
+    },
+    {
+      "text": "A check once a week during the heating season",
+      "correct": false,
+      "rationale": "Far less frequent than the rule requires."
+    },
+    {
+      "text": "A check only when a low-water or flame-failure alarm sounds",
+      "correct": false,
+      "rationale": "Alarms do not replace the scheduled checks the rule requires."
+    },
+    {
+      "text": "At least twice every 24 hours, with at least 7 hours between checks",
+      "correct": true,
+      "rationale": "This is the monitoring minimum in N.J.A.C. 12:90-3.10 since the amendment effective December 7, 2015."
+    }
+  ],
+  "explanation": "Since the amendment effective December 7, 2015 (47 N.J.R. 3041(a)), N.J.A.C. 12:90-3.10 requires a low pressure plant to be monitored at least twice in every 24 hours, with at least 7 hours between the two checks. Older study material, including NJDOL's 2010 logbook guideline, still shows the earlier 'every two hours' rule, so always check the date of a source.",
+  "sources": [
+    {
+      "ref": "REF-001",
+      "locator": "N.J.A.C. 12:90-3.10(c)-(d)",
+      "note": "Reviewer: confirm which paragraph holds the monitoring rule."
+    },
+    {
+      "ref": "REF-011",
+      "locator": "47 N.J.R. 3041(a), amendment to 12:90-3.10"
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

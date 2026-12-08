@@ -216,6 +216,19 @@
   operator's test. The flyer does not say how they are credited. N.J.A.C. 12:90-8.5 does not mention this route, and
   8.13 may allow partial substitution. Ask NJDOL.
 
+### REF-014: ASME Boiler and Pressure Vessel Code, Section IV: Rules for Construction of Heating Boilers
+- Publisher: ASME (American Society of Mechanical Engineers)
+- Type: OTHER (consensus construction standard)
+- URL / citation: ASME BPVC Section IV, Part HG. **Edition not yet identified.**
+- Version / effective date: to record once a copy is obtained
+- Accessed on: **not yet accessed by the project.** M1 draft questions cite it from general technical knowledge.
+- Covers: question content (steam and hot water heating boiler scope, safety valves, gages, low-water fuel cutoffs)
+- Usage rights: copyrighted. Consult only; cite paragraph numbers; never reproduce text.
+- Notes: Every question citing REF-014 is NEEDS_REVIEW. The reviewer must confirm each paragraph locator (HG-100,
+  HG-400.1, HG-602, Part HG Article 6) against the edition we hold before approving. N.J.A.C. 12:90-3.10(g) makes
+  ASME Section VI and CSD-1 (not Section IV) binding on LP licensees (F-22), so Section VI is the next standard to
+  obtain.
+
 ## Technical references (for question content)
 
 | ID | Source | Usage rule | Status |

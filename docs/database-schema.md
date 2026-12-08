@@ -153,11 +153,16 @@ Future B2B: `Organization` + `OrganizationSeat` tables feeding `Entitlement` wit
 
 ## Leads (landing page)
 
-**Lead**: `email` (unique), `consent` (bool), `consentText`, `consentAt`, `source`, `utmSource`, `utmMedium`,
-`utmCampaign`, `licenseInterest`, `unsubscribedAt`.
+Built in M1 (migration `20261208145425_m1_leads_and_quiz_results`).
 
-**FreeQuizResult**: `leadId` (nullable), `anonId`, `questionKeys` (text[]), `answers` (JSONB), `correctCount`,
-`totalCount`, `completedAt`.
+**Lead**: `email` (unique), `consent` (bool), `consentText` (the exact wording shown), `consentAt`, `planInterest`
+(nullable: `question-bank` or `full-prep`), `source`, `utmSource`, `utmMedium`, `utmCampaign`, `licenseInterest`
+(default `NJ_BLACK_SEAL_LP`), `unsubscribedAt`.
+
+**FreeQuizResult**: `leadId` (nullable, set null if the lead is deleted), `questionKeys` (text[]), `answers` (JSONB),
+`correctCount`, `totalCount`, `includedUnreviewed` (true when the quiz used draft questions in local dev),
+`completedAt`. The planned `anonId` was dropped: the result id is kept in the browser session and sent with the
+waitlist form instead.
 
 ## Audit
 

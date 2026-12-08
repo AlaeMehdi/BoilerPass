@@ -1,0 +1,42 @@
+{
+  "key": "LP-REG-0005",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "new-jersey-regulations",
+  "difficulty": "medium",
+  "stem": "A candidate fails the New Jersey low pressure black seal exam. Under N.J.A.C. 12:90-8.16, how long must they wait before re-examination?",
+  "options": [
+    {
+      "text": "At least 3 months",
+      "correct": true,
+      "rationale": "N.J.A.C. 12:90-8.16 sets a minimum 3-month wait after a failed exam."
+    },
+    {
+      "text": "At least 2 weeks",
+      "correct": false,
+      "rationale": "Too short: the rule requires at least 3 months."
+    },
+    {
+      "text": "At least 1 year",
+      "correct": false,
+      "rationale": "Too long: the rule requires at least 3 months."
+    },
+    {
+      "text": "No wait: they can retest at the next monthly exam",
+      "correct": false,
+      "rationale": "Exams are held monthly in Trenton, but a failed candidate must still wait at least 3 months."
+    }
+  ],
+  "explanation": "N.J.A.C. 12:90-8.16 requires at least 3 months between a failed exam and re-examination. One re-examination within 6 months is covered by the original application. After a third failure, or if the application is cancelled, the candidate waits 3 months and reapplies with a new fee.",
+  "sources": [
+    {
+      "ref": "REF-001",
+      "locator": "N.J.A.C. 12:90-8.16(a)-(b)"
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

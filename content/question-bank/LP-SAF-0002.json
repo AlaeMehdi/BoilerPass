@@ -1,0 +1,43 @@
+{
+  "key": "LP-SAF-0002",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "boiler-safety",
+  "difficulty": "medium",
+  "stem": "Under ASME Section IV, what is the highest pressure at which the safety valve on a steam heating boiler may be set to relieve?",
+  "options": [
+    {
+      "text": "30 psi",
+      "correct": false,
+      "rationale": "Higher than the 15 psi limit for steam heating boilers."
+    },
+    {
+      "text": "15 psi",
+      "correct": true,
+      "rationale": "Steam heating boiler safety valves must relieve at a pressure not exceeding 15 psi."
+    },
+    {
+      "text": "60 psi",
+      "correct": false,
+      "rationale": "Higher than the 15 psi limit for steam heating boilers."
+    },
+    {
+      "text": "160 psi",
+      "correct": false,
+      "rationale": "160 psi is the upper pressure limit for hot water heating boilers in Section IV, not a steam safety valve setting."
+    }
+  ],
+  "explanation": "ASME Section IV covers steam heating boilers that operate at no more than 15 psi. Each steam heating boiler must have safety valves set to relieve at a pressure not exceeding 15 psi, so the boiler cannot be pushed above that limit.",
+  "sources": [
+    {
+      "ref": "REF-014",
+      "locator": "HG-400.1",
+      "note": "Reviewer: confirm paragraph number against the Section IV edition we hold."
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

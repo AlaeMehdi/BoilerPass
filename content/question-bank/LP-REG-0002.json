@@ -1,0 +1,42 @@
+{
+  "key": "LP-REG-0002",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "new-jersey-regulations",
+  "difficulty": "medium",
+  "stem": "Which of the following can qualify a candidate to apply for the New Jersey low pressure boiler operator (black seal) exam?",
+  "options": [
+    {
+      "text": "Six months of general building maintenance work, not under a licensed operator",
+      "correct": false,
+      "rationale": "Experience must be pertinent: N.J.A.C. 12:90-8.4 requires time as a helper, apprentice or assistant to a licensed operator."
+    },
+    {
+      "text": "A completed online course with no hands-on plant training",
+      "correct": false,
+      "rationale": "The training route in N.J.A.C. 12:90-8.5(a) is one-on-one, hands-on training approved by the Bureau and recorded in a log. An online course alone is not listed."
+    },
+    {
+      "text": "At least 3 months as a helper, apprentice or assistant to a licensed operator",
+      "correct": true,
+      "rationale": "This is the experience route that N.J.A.C. 12:90-8.5(a) refers to through 8.4."
+    },
+    {
+      "text": "A written recommendation from a boiler manufacturer",
+      "correct": false,
+      "rationale": "A manufacturer's recommendation is not an eligibility route in N.J.A.C. 12:90-8.5."
+    }
+  ],
+  "explanation": "N.J.A.C. 12:90-8.5(a) gives two routes to the low pressure black seal exam: (1) meet the experience requirement of 8.4, which is at least 3 months as a helper, apprentice or assistant to a licensed operator, or (2) complete 30 full working days of one-on-one intensive training under a program approved by the Bureau and recorded in a training log. Under 8.2(c), only pertinent, full-time experience completed within 7 years of filing counts.",
+  "sources": [
+    {
+      "ref": "REF-001",
+      "locator": "N.J.A.C. 12:90-8.2(c), 8.4, 8.5(a)"
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

@@ -1,0 +1,47 @@
+{
+  "key": "LP-PRT-0001",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "pressure-and-temperature",
+  "difficulty": "easy",
+  "stem": "ASME Section IV covers hot water heating boilers that operate at no more than which pressure and temperature?",
+  "options": [
+    {
+      "text": "15 psi and 212°F",
+      "correct": false,
+      "rationale": "This mixes the steam heating boiler limit (15 psi) with the boiling point of water at atmospheric pressure."
+    },
+    {
+      "text": "250 psi and 160°F",
+      "correct": false,
+      "rationale": "The numbers are reversed."
+    },
+    {
+      "text": "100 psi and 300°F",
+      "correct": false,
+      "rationale": "Neither number matches the Section IV limits."
+    },
+    {
+      "text": "160 psi and 250°F",
+      "correct": true,
+      "rationale": "These are the Section IV limits for hot water heating boilers."
+    }
+  ],
+  "explanation": "Section IV's scope covers steam heating boilers up to 15 psi and hot water heating boilers up to 160 psi and 250°F at or near the boiler outlet. New Jersey's regulation defines a 'heating boiler' and a 'hot water heating boiler' with the same figures (N.J.A.C. 12:90-2.1). Whether the NJ low pressure license is defined by exactly these limits is still waiting for NJDOL confirmation; this question tests the ASME scope only.",
+  "sources": [
+    {
+      "ref": "REF-014",
+      "locator": "HG-100 (scope)",
+      "note": "Reviewer: confirm paragraph number against the Section IV edition we hold."
+    },
+    {
+      "ref": "REF-001",
+      "locator": "N.J.A.C. 12:90-2.1, definitions of 'heating boiler' and 'hot water heating boiler'"
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

@@ -21,6 +21,16 @@ npm run dev
 
 The app runs at http://localhost:3000. The local database listens on port **5433** (so it doesn't clash with another
 Postgres) and has two databases: `boilerpass` (development) and `boilerpass_test` (integration tests).
+Apply migrations to the development database with `npx prisma migrate deploy`.
+
+Landing-page settings in `.env` (see `.env.example`):
+
+- `SHOW_UNREVIEWED_QUESTIONS="true"` lets the free quiz use NEEDS_REVIEW drafts **in development only**, with a
+  banner. Production ignores it and only ever serves VERIFIED or PUBLISHED questions.
+- `NEXT_PUBLIC_GUMROAD_QUESTION_BANK_URL`, `NEXT_PUBLIC_GUMROAD_FULL_PREP_URL`, `NEXT_PUBLIC_PRESALE_DELIVERY_DATE`,
+  `NEXT_PUBLIC_PRESALE_REFUND_TERMS`: the pre-order buttons appear only when all four are set (https links).
+  Otherwise pricing shows "Notify me when pre-orders open".
+- `NEXT_PUBLIC_CONTACT_EMAIL`: shown in the privacy notice.
 
 ## Scripts
 

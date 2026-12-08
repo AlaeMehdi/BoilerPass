@@ -19,11 +19,17 @@ Access column: **P** public · **S** signed-in student with active entitlement �
 
 ## Public (validation phase, M1)
 
-| Method | Path | Access | Purpose |
-|---|---|---|---|
-| GET | `/free-quiz` | P | 10 free-sample questions (VERIFIED/PUBLISHED only), no answer key; returns a signed quiz token |
-| POST | `/free-quiz/submit` ⏱ | P | Answers + token → score, correct answers, explanations, sources |
-| POST | `/leads` ⏱ | P | Email, consent, UTM, optional quiz result id. Idempotent on email. |
+**As built (M1):** these are Next.js server actions in `src/app/actions.ts`, not REST routes. The landing page is
+the only caller.
+
+| Action | Access | Purpose |
+|---|---|---|
+| `startQuiz()` | P | 10 random free-sample questions with no answer key. Only VERIFIED/PUBLISHED questions, unless `SHOW_UNREVIEWED_QUESTIONS="true"` **and** `NODE_ENV` is not production (local review of drafts). Returns `unavailable` when fewer than 10 are eligible. |
+| `submitQuiz(answers)` ⏱ 20/min/IP | P | Exactly 10 `{questionKey, optionKey}` pairs, each one an eligible question → score, correct answers, explanations, sources. Saves a `FreeQuizResult` (a save failure is logged and does not block the score) and returns its id. |
+| `joinWaitlist(form)` ⏱ 10/min/IP | P | Email, consent (required), plan interest, UTM, optional quiz result id. Honeypot field `company`. Idempotent on email: a repeat signup keeps the first consent record. Links the quiz result if it has no lead yet. |
+
+No signed quiz token: the server re-checks on submit that every answered question is eligible, so the client can't
+score questions it wasn't allowed to see. Rate limits are in memory, so they hold per server instance only.
 
 ## Auth (M2), handled by Better Auth at `/api/auth/*`
 

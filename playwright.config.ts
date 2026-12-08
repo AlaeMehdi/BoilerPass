@@ -1,10 +1,14 @@
+import "dotenv/config";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
 const baseURL = `http://localhost:${PORT}`;
+const testDatabaseUrl = process.env.DATABASE_URL_TEST;
+if (!testDatabaseUrl) throw new Error("DATABASE_URL_TEST is not set (see .env.example)");
 
 export default defineConfig({
   testDir: "tests/e2e",
+  globalSetup: "./tests/e2e/global-setup.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -20,7 +24,13 @@ export default defineConfig({
       ? `npm run build && npm run start -- --port ${PORT}`
       : `npm run dev -- --port ${PORT}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
+    reuseExistingServer: false,
+    timeout: 240_000,
+    // The app under test uses the test database and fake fixture questions, never dev data or drafts.
+    env: {
+      DATABASE_URL: testDatabaseUrl,
+      QUESTION_BANK_DIR: "tests/fixtures/question-bank",
+      SHOW_UNREVIEWED_QUESTIONS: "false",
+    },
   },
 });

@@ -1,0 +1,43 @@
+{
+  "key": "LP-CTL-0001",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "controls-and-instruments",
+  "difficulty": "medium",
+  "stem": "Under ASME Section IV, how must the dial of a steam heating boiler's pressure gage be graduated?",
+  "options": [
+    {
+      "text": "From 0 to exactly 15 psi",
+      "correct": false,
+      "rationale": "A dial that stops at the safety valve setting could not show an overpressure."
+    },
+    {
+      "text": "To at least 100 psi",
+      "correct": false,
+      "rationale": "Far above the required range; low readings would be hard to see."
+    },
+    {
+      "text": "To not less than 30 psi and not more than 60 psi",
+      "correct": true,
+      "rationale": "This is the dial range Section IV requires for steam heating boiler gages."
+    },
+    {
+      "text": "Any range, as long as it is marked in psi",
+      "correct": false,
+      "rationale": "Section IV sets a specific range for the dial."
+    }
+  ],
+  "explanation": "Section IV requires the steam gage dial on a steam heating boiler to be graduated to not less than 30 psi and not more than 60 psi. That range keeps normal operating pressure (15 psi or less) easy to read while still showing pressures above the safety valve setting.",
+  "sources": [
+    {
+      "ref": "REF-014",
+      "locator": "HG-602 (steam gages)",
+      "note": "Reviewer: confirm paragraph number against the Section IV edition we hold."
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

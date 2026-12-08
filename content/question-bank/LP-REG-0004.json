@@ -1,0 +1,46 @@
+{
+  "key": "LP-REG-0004",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "new-jersey-regulations",
+  "difficulty": "easy",
+  "stem": "Which operator's log meets the record-keeping format in N.J.A.C. 12:90-3.10(f)?",
+  "options": [
+    {
+      "text": "Loose-leaf sheets kept in a binder",
+      "correct": false,
+      "rationale": "Loose pages can be removed or reordered. The rule calls for a hardbound, consecutively numbered book."
+    },
+    {
+      "text": "A hardbound, consecutively numbered book, or an electronic log that can be reviewed and printed on request",
+      "correct": true,
+      "rationale": "These are the two formats N.J.A.C. 12:90-3.10(f) accepts."
+    },
+    {
+      "text": "Notes on a whiteboard in the boiler room",
+      "correct": false,
+      "rationale": "A whiteboard is not a permanent record."
+    },
+    {
+      "text": "Any notebook, as long as entries are written in pen",
+      "correct": false,
+      "rationale": "Writing in pen does not make a notebook compliant. It must be hardbound and consecutively numbered, or a compliant electronic log."
+    }
+  ],
+  "explanation": "N.J.A.C. 12:90-3.10(f) requires an operator's log in plants over 100 horsepower. The log must be a hardbound, consecutively numbered book, or an electronic log that can be reviewed and printed on request. For low pressure plants, log content follows ASME Section VI. The license application also asks for a copy of a properly completed logbook showing training time.",
+  "sources": [
+    {
+      "ref": "REF-001",
+      "locator": "N.J.A.C. 12:90-3.10(f)"
+    },
+    {
+      "ref": "REF-003",
+      "locator": "Form BPVC-003, Applicant Endorsement Verification (logbook copy)"
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

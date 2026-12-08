@@ -1,0 +1,47 @@
+{
+  "key": "LP-REG-0001",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "new-jersey-regulations",
+  "difficulty": "easy",
+  "stem": "In New Jersey, what kind of license does a black seal identify?",
+  "options": [
+    {
+      "text": "A third grade (C) engineer's license",
+      "correct": false,
+      "rationale": "Third grade engineer licenses are identified by a blue seal (N.J.A.C. 12:90-8.3(a))."
+    },
+    {
+      "text": "A boiler operator's license",
+      "correct": true,
+      "rationale": "N.J.A.C. 12:90-8.3(b) states that a black seal identifies a boiler operator."
+    },
+    {
+      "text": "A first grade (A) engineer's license",
+      "correct": false,
+      "rationale": "First grade engineer licenses are identified by a gold seal (N.J.A.C. 12:90-8.3(a))."
+    },
+    {
+      "text": "A second grade (B) engineer's license",
+      "correct": false,
+      "rationale": "Second grade engineer licenses are identified by a red seal (N.J.A.C. 12:90-8.3(a))."
+    }
+  ],
+  "explanation": "New Jersey uses colored seals to tell license types apart. Engineer licenses come in three grades: A (gold seal), B (red seal) and C (blue seal). A black seal identifies a boiler operator. The low pressure boiler operator license is a black seal license, listed separately from the high pressure boiler operator classification (N.J.A.C. 12:90-8.3).",
+  "sources": [
+    {
+      "ref": "REF-001",
+      "locator": "N.J.A.C. 12:90-8.3(a)-(b)"
+    },
+    {
+      "ref": "REF-006",
+      "locator": "N.J.A.C. 12:90-8.3",
+      "note": "NJDOL reprint, used as cross-check"
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

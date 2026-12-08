@@ -1,0 +1,120 @@
+"use server";
+
+import { headers } from "next/headers";
+import { db } from "@/server/db";
+import {
+  loadCategories,
+  loadQuestionBank,
+  questionBankDir,
+  QuizAnswerError,
+  scoreQuiz,
+  selectFreeQuiz,
+  isEligibleForFreeQuiz,
+  toPublicQuestion,
+  unreviewedAllowed,
+  type PublicQuestion,
+  type QuizScore,
+} from "@/server/modules/content/question-bank";
+import { addToWaitlist, parseWaitlistForm, saveQuizResult } from "@/server/modules/leads/leads";
+import { createRateLimiter } from "@/server/rate-limit";
+
+// Public, unauthenticated actions for the landing page. Each one validates its own input.
+
+const quizLimiter = createRateLimiter({ limit: 20, windowMs: 60_000 });
+const waitlistLimiter = createRateLimiter({ limit: 10, windowMs: 60_000 });
+
+async function clientIp(): Promise<string> {
+  const h = await headers();
+  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+}
+
+export type StartQuizResult =
+  | { status: "ready"; questions: PublicQuestion[]; includesUnreviewed: boolean }
+  | { status: "unavailable" };
+
+export async function startQuiz(): Promise<StartQuizResult> {
+  const categories = loadCategories();
+  const includeUnreviewed = unreviewedAllowed();
+  const quiz = selectFreeQuiz(loadQuestionBank(questionBankDir(), categories), includeUnreviewed);
+  if (quiz.length === 0) return { status: "unavailable" };
+  const questions = quiz.map((q) => toPublicQuestion(q, categories));
+  return { status: "ready", questions, includesUnreviewed: questions.some((q) => q.isUnreviewed) };
+}
+
+export type SubmitQuizResult =
+  | ({ status: "scored"; resultId: string | null } & QuizScore)
+  | { status: "error"; message: string };
+
+export async function submitQuiz(answers: Record<string, number>): Promise<SubmitQuizResult> {
+  if (!quizLimiter(await clientIp())) {
+    return { status: "error", message: "Too many attempts. Please wait a minute and try again." };
+  }
+  if (typeof answers !== "object" || answers === null || Array.isArray(answers)) {
+    return { status: "error", message: "Invalid answers." };
+  }
+
+  const categories = loadCategories();
+  const includeUnreviewed = unreviewedAllowed();
+  const eligible = loadQuestionBank(questionBankDir(), categories).filter((q) =>
+    isEligibleForFreeQuiz(q, includeUnreviewed),
+  );
+
+  let score: QuizScore;
+  try {
+    score = scoreQuiz(eligible, answers, categories);
+  } catch (e) {
+    if (e instanceof QuizAnswerError) {
+      return {
+        status: "error",
+        message: "Your answers didn't match this quiz. Please start again.",
+      };
+    }
+    throw e;
+  }
+
+  // Saving the result is useful for validation metrics but must never block showing the score.
+  let resultId: string | null = null;
+  try {
+    const saved = await saveQuizResult(db, {
+      answers,
+      correctCount: score.correctCount,
+      totalCount: score.totalCount,
+      includedUnreviewed: score.results.some((r) => r.isUnreviewed),
+    });
+    resultId = saved.id;
+  } catch (e) {
+    console.error("[submitQuiz] could not save quiz result", e);
+  }
+
+  return { status: "scored", resultId, ...score };
+}
+
+export type WaitlistState =
+  | { status: "idle" }
+  | { status: "success" }
+  | {
+      status: "error";
+      message?: string;
+      fieldErrors?: Partial<Record<"email" | "consent", string>>;
+    };
+
+export async function joinWaitlist(
+  _prev: WaitlistState,
+  formData: FormData,
+): Promise<WaitlistState> {
+  if (!waitlistLimiter(await clientIp())) {
+    return { status: "error", message: "Too many attempts. Please wait a minute and try again." };
+  }
+
+  const parsed = parseWaitlistForm(formData);
+  if (parsed.kind === "bot") return { status: "success" };
+  if (parsed.kind === "invalid") return { status: "error", fieldErrors: parsed.fieldErrors };
+
+  try {
+    await addToWaitlist(db, parsed.input);
+    return { status: "success" };
+  } catch (e) {
+    console.error("[joinWaitlist] could not save lead", e);
+    return { status: "error", message: "Something went wrong on our side. Please try again." };
+  }
+}

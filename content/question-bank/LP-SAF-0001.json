@@ -1,0 +1,43 @@
+{
+  "key": "LP-SAF-0001",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "NEEDS_REVIEW",
+  "version": 1,
+  "aiAssisted": true,
+  "isFreeSample": true,
+  "category": "boiler-safety",
+  "difficulty": "easy",
+  "stem": "On an automatically fired steam heating boiler, what does the low-water fuel cutoff do when the water level drops below the safe operating level?",
+  "options": [
+    {
+      "text": "It opens the safety valve to release pressure",
+      "correct": false,
+      "rationale": "The safety valve responds to pressure, not to water level."
+    },
+    {
+      "text": "It raises the pressure control's setpoint",
+      "correct": false,
+      "rationale": "Changing a setpoint does nothing to protect a boiler that is short of water."
+    },
+    {
+      "text": "It shuts off the fuel to the burner",
+      "correct": true,
+      "rationale": "Stopping the fire protects heating surfaces that are no longer covered by water."
+    },
+    {
+      "text": "It opens the bottom blowdown valve",
+      "correct": false,
+      "rationale": "Blowing down would lower the water level even further."
+    }
+  ],
+  "explanation": "If the water level falls too low, heating surfaces are exposed to the fire with no water to carry the heat away, and they can overheat, warp or fail. ASME Section IV requires automatically fired steam heating boilers to have a low-water fuel cutoff that shuts off the fuel to the burner before the water drops below the lowest safe level.",
+  "sources": [
+    {
+      "ref": "REF-014",
+      "locator": "Part HG, Article 6: low-water fuel cutoff requirement",
+      "note": "Reviewer: confirm paragraph number against the Section IV edition we hold."
+    }
+  ],
+  "author": "Claude (AI-assisted draft)",
+  "changeNote": "Initial AI-assisted draft, 2026-12-08. Not yet reviewed by a person."
+}

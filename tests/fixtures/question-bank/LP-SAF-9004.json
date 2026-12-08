@@ -1,0 +1,41 @@
+{
+  "key": "LP-SAF-9004",
+  "license": "NJ_BLACK_SEAL_LP",
+  "status": "VERIFIED",
+  "version": 1,
+  "aiAssisted": false,
+  "isFreeSample": true,
+  "category": "boiler-safety",
+  "difficulty": "easy",
+  "stem": "Test fixture question 4: which option is the right answer?",
+  "options": [
+    {
+      "text": "Wrong answer A4",
+      "correct": false,
+      "rationale": "Fixture rationale for a wrong option."
+    },
+    {
+      "text": "Right answer 4",
+      "correct": true,
+      "rationale": "Fixture rationale for the right option."
+    },
+    {
+      "text": "Wrong answer C4",
+      "correct": false
+    },
+    {
+      "text": "Wrong answer D4",
+      "correct": false
+    }
+  ],
+  "explanation": "Fixture explanation 4. Test data only, not real content.",
+  "sources": [
+    {
+      "ref": "REF-001",
+      "locator": "test fixture"
+    }
+  ],
+  "author": "test-fixture",
+  "reviewer": "test-fixture",
+  "reviewedAt": "2026-12-08"
+}

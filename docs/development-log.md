@@ -4,6 +4,68 @@ Newest first. Each milestone entry: what was done, tests run, open issues, decis
 
 ---
 
+## 2026-12-08: M1 landing page visual design
+
+**Done**
+- Brand kit (`logo.jpeg`, supplied by the owner) applied: navy `#1A365D`, orange `#FF6B35`, slate `#4A5568`,
+  white. Header lockup and footer logo cropped from the kit into `public/brand/`; favicon (`src/app/favicon.ico`,
+  16/32/48 px), `icon.png` and `apple-icon.png` made from the kit's round icon.
+- Type: Big Shoulders (headings) and Atkinson Hyperlegible Next (body, chosen for legibility on phones), self-hosted
+  through `next/font`.
+- The gauge from the logo is the page's motif: a 3D layered gauge in the hero (extruded bezel, floating needle,
+  glass), and the quiz's progress meter and score dial.
+- Eligibility checklist laid out as a log sheet; unconfirmed NJDOL facts on an equipment-style tag.
+- Mobile: thumb-reach action bar after the hero (hidden over the quiz and signup form), 44px+ tap targets, safe-area
+  padding.
+- Motion: hero entrance sequence, needle sweep, scroll reveals, 3D tilt (pointer) and sway (touch), 3D card turns
+  between quiz questions, score flip-up, drawn checkmark on signup. All of it is turned off under
+  `prefers-reduced-motion`.
+
+**Tests**: lint ✓, format ✓, typecheck ✓, content 11/11 ✓, unit + integration 47/47 ✓, e2e 16/16 ✓ (desktop +
+mobile). The privacy-link e2e test now waits for the first-visit compile of `/privacy` on the dev server.
+
+---
+
+## 2026-12-08: M1 validation landing page 🟡 (built, awaiting review)
+
+**Done**
+- Landing page at `/`: header, hero, "Am I eligible?" checklist, 10-question sample quiz, pricing, waitlist form,
+  footer with disclaimer. Privacy notice at `/privacy`.
+- **Eligibility checklist** (`src/lib/eligibility.ts`): six items, each from a VERIFIED fact in
+  `research/licensing-requirements.md` (F-5, F-6, F-7, F-19, F-21) with its N.J.A.C. citation. A separate "Waiting
+  for NJDOL confirmation" box lists what is not verified for LP: question count, time limit, passing score (65% vs
+  66% sources conflict, neither confirmed for LP), paper or computer, test sites, official outline.
+- **Sample quiz**: questions come from `content/question-bank` on the server; the answer key never reaches the
+  browser. Scoring is server-side and returns explanations and sources. Results saved to `FreeQuizResult`.
+- **10 AI-drafted questions** (LP-REG-0001..0005, LP-SAF-0001..0002, LP-PRT-0001, LP-CMP-0001, LP-CTL-0001):
+  status NEEDS_REVIEW, `aiAssisted: true`, original wording. The REG questions cite verified N.J.A.C. 12:90
+  sections. The ASME questions cite REF-014 (ASME Section IV), which the project has **not accessed**: every
+  paragraph locator is marked for the reviewer to confirm.
+- Drafts show in the quiz only when `SHOW_UNREVIEWED_QUESTIONS="true"` and not in production, with a banner.
+  Production serves only VERIFIED/PUBLISHED, so today it shows "The free quiz isn't open yet".
+- **Waitlist**: email + required consent (exact text stored) → `Lead`; plan interest, UTM and quiz result linked.
+  Idempotent on email. Honeypot field and in-memory rate limits (quiz 20/min, waitlist 10/min per IP).
+- **Pricing**: $29 Question Bank, $49 Full Prep (90 days), both labelled planned. Pre-order buttons appear only
+  when both Gumroad https links, a delivery date and refund terms are configured.
+- Schema: `Lead`, `FreeQuizResult` (migration `20261208145425_m1_leads_and_quiz_results`). Security headers in
+  `next.config.ts`.
+
+**Tests**: lint ✓, format ✓, typecheck ✓, content validation 11/11 ✓, unit + integration 47/47 ✓, e2e 16/16 ✓ on
+the dev server and on the production build (desktop + mobile). E2E uses fixture questions
+(`tests/fixtures/question-bank`, fake VERIFIED) and the test database. Checked by hand on localhost:3000 with the
+real drafts: banner shows, questions load.
+
+**Open / decisions needed**
+- A qualified human must review the 10 drafts (and confirm ASME Section IV locators against the actual code edition)
+  before any can be VERIFIED. Section VI is the next standard to obtain.
+- A human should check the N.J.A.C. locators behind the eligibility checklist before the page goes public.
+- Gumroad product links, delivery date, refund terms, public contact email: not set.
+- Analytics (LP-8): provider not chosen, no events yet.
+- Rate limiter is per instance; replace before running more than one instance. No Content-Security-Policy yet.
+- Not deployed (M1 "done when" needs a host and visible conversion events).
+
+---
+
 ## 2026-12-08: M0 project setup ✅
 
 **Done**
