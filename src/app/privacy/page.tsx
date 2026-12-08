@@ -27,6 +27,12 @@ export default function PrivacyPage() {
             This is anonymous unless you later join the launch list from the same browser session,
             in which case the result is linked to your email.
           </li>
+          <li>
+            <strong>Visit statistics:</strong> Vercel Web Analytics counts page views and three
+            actions (starting the quiz, finishing it with its score, and joining the list with the
+            plan you looked at). It uses no cookies, doesn&rsquo;t identify you across sites, and
+            never receives your email address.
+          </li>
         </ul>
         <p className="mt-3">
           We don&rsquo;t use advertising cookies or trackers. We don&rsquo;t sell or share your

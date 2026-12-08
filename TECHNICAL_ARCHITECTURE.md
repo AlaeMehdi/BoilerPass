@@ -28,7 +28,7 @@ Docker.
 | Validation | **Zod** | One schema for forms, API input and content JSON files. |
 | UI | **Tailwind CSS** plus a small set of in-house components | Fast, consistent, mobile-first, no heavy UI kit. |
 | Email | Transactional provider (Resend or Postmark); console logger in development | Password reset, lead confirmation. **Decision open.** |
-| Analytics | Privacy-friendly (Plausible or similar) | Landing-page conversion without cookie banners. **Decision open.** |
+| Analytics | Vercel Web Analytics (`@vercel/analytics`) | Cookieless, no banner needed, built into the host. Custom events need Vercel Pro. Decided 2026-12-08. |
 | Payments | Stripe Checkout + webhooks | **Deferred** to M8, only after validation. |
 | Testing | **Vitest** (unit and integration against a test database), **Playwright** (end-to-end) | See §8. |
 | Hosting | Vercel (or similar) + managed Postgres (Neon or Supabase), free/low tier | Low cost until revenue. **Decision at M1 deploy.** |
@@ -210,7 +210,7 @@ end-to-end on the main branch and before deploy.
 - git.
 - Optional: VS Code with ESLint, Prettier, Prisma and Tailwind extensions.
 - Environment variables (`.env.example` at M0): `DATABASE_URL`, `DATABASE_URL_TEST`, `BETTER_AUTH_SECRET`,
-  `APP_URL`, `EMAIL_PROVIDER_KEY` (later), `STRIPE_*` (later), `ANALYTICS_DOMAIN` (later).
+  `APP_URL`, `EMAIL_PROVIDER_KEY` (later), `STRIPE_*` (later).
 
 Commands (planned for M0):
 

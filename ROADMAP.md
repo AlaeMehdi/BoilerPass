@@ -79,10 +79,11 @@ next milestone.
 - CI workflow: lint, typecheck, unit/integration tests, build.
 - **Done when:** `npm run dev`, `npm test`, `npm run test:e2e` all work on a fresh clone with only Node + Docker.
 
-### M1: validation landing page 🟡 (built 2026-12-08, awaiting review; not deployed)
-Status: the page, quiz, waitlist and privacy notice are built and tested. Still open: human review of the 10 draft
-questions (until then the production quiz shows "not open yet"), Gumroad links and refund terms, analytics,
-deployment. See the development log.
+### M1: validation landing page 🟢 (code frozen 2026-12-08, live at https://boilerpass.vercel.app)
+Status: page, quiz, waitlist, privacy notice, Vercel Analytics events and Gumroad switch are built, tested and
+deployed. Development is paused until the first user feedback; no M2 work until then. Still open (business, not
+code): human review of the 10 draft questions (until then the production quiz shows "not open yet"), Gumroad
+products, delivery date and refund terms (four environment variables, see README). See the development log.
 
 - Landing page (LP-1 to LP-9): explanation, benefits, sample questions, pricing hypotheses, honest status,
   disclaimers.

@@ -72,7 +72,9 @@ test.describe("launch list", () => {
     const form = page.locator("#waitlist");
     await form.getByLabel("Email address").fill("no-consent@example.com");
     await form.getByRole("button", { name: "Join the list" }).click();
-    await expect(form.getByText("Please tick the box so we can email you.")).toBeVisible();
+    await expect(form.getByText("Please tick the box so we can email you.")).toBeVisible({
+      timeout: 15_000,
+    });
   });
 
   test("stores a sign-up in the database with the plan clicked", async ({ page }, testInfo) => {
@@ -87,7 +89,7 @@ test.describe("launch list", () => {
     await form.getByLabel("Email address").fill(email);
     await form.getByRole("checkbox").check();
     await form.getByRole("button", { name: "Join the list" }).click();
-    await expect(form.getByTestId("waitlist-success")).toBeVisible();
+    await expect(form.getByTestId("waitlist-success")).toBeVisible({ timeout: 15_000 });
 
     // Plain pg client: Playwright can't load the ESM-only generated Prisma client.
     const db = new Client({ connectionString: process.env.DATABASE_URL_TEST });

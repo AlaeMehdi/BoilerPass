@@ -4,6 +4,35 @@ Newest first. Each milestone entry: what was done, tests run, open issues, decis
 
 ---
 
+## 2026-12-08: M1 closed and code frozen
+
+**Done**
+- Vercel Web Analytics: `<Analytics />` in the root layout (cookieless page views) and three custom events via
+  `src/lib/analytics.ts`: `quiz_started` (question count), `quiz_completed` (correct, total, percent) and
+  `waitlist_submitted` (plan clicked, whether the visitor took the quiz). No email or other personal data is sent.
+  Privacy notice updated to say so.
+- Gumroad switch: variables renamed to `NEXT_PUBLIC_GUMROAD_BASIC_URL` (Question Bank, $29) and
+  `NEXT_PUBLIC_GUMROAD_PRO_URL` (Full Prep, $49). With both links (https), a delivery date and refund terms set, the
+  pricing cards show "Pre-order on Gumroad" and the badge reads "Pre-order"; otherwise "Notify me". README section
+  "Opening pre-orders" lists the four variables and the redeploy step.
+- E2E: two assertions that wait on a server action now allow 15 s (first call compiles on the dev server).
+
+**Tests**: lint, format, typecheck, content 11/11, unit + integration 47/47, e2e 16/16 (run twice).
+
+**Not done, on purpose**: the request to publish the 10 AI-drafted questions with a "Verified against N.J.A.C. 12:90
+& ASME Section IV" banner. No human has reviewed them and ASME Section IV was never consulted, so the claim would be
+false, and project rules only let a human reviewer mark questions VERIFIED or PUBLISHED. The production quiz stays
+"not open yet" until a reviewer signs off.
+
+**Open (business)**
+- Enable Web Analytics in the Vercel dashboard; custom events appear only on Vercel Pro.
+- Review the 10 questions (name and date of reviewer recorded in each file), then publish.
+- Gumroad products and the four environment variables, then redeploy.
+
+**Code freeze**: no new development until first user feedback.
+
+---
+
 ## 2026-12-08: First deployment (Vercel)
 
 **Done**

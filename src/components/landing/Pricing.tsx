@@ -54,7 +54,7 @@ export function Pricing() {
     <section id="pricing" className="ledger scroll-mt-16">
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-5 sm:py-20">
         <h2 data-reveal className="text-[clamp(2.75rem,9vw,4rem)] font-extrabold">
-          Planned pricing
+          {open ? "Pricing" : "Planned pricing"}
         </h2>
         <p data-reveal style={step(1)} className="mt-4 max-w-[40rem] text-slate">
           BoilerPass is still in development. These are the launch prices we plan to offer.{" "}
@@ -81,7 +81,7 @@ export function Pricing() {
                         plan.highlighted ? "bg-navy-soft text-orange-soft" : "bg-paper text-slate"
                       }`}
                     >
-                      Planned
+                      {open ? "Pre-order" : "Planned"}
                     </span>
                   </div>
                   <p className="px-6 pt-4">

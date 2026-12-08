@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, type CSSProperties } from "react";
 import { joinWaitlist, type WaitlistState } from "@/app/actions";
 import { STORAGE_KEYS, WAITLIST_CONSENT_TEXT } from "@/lib/consent";
+import { trackEvent } from "@/lib/analytics";
 
 const initialState: WaitlistState = { status: "idle" };
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -29,7 +30,14 @@ export function WaitlistForm() {
   const [state, formAction, pending] = useActionState(
     async (prev: WaitlistState, formData: FormData) => {
       addContext(formData);
-      return joinWaitlist(prev, formData);
+      const next = await joinWaitlist(prev, formData);
+      if (next.status === "success") {
+        trackEvent("waitlist_submitted", {
+          plan: String(formData.get("planInterest") ?? "none"),
+          tookQuiz: formData.has("quizResultId"),
+        });
+      }
+      return next;
     },
     initialState,
   );

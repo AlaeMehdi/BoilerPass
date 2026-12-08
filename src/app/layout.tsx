@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Atkinson_Hyperlegible_Next, Big_Shoulders } from "next/font/google";
 import "./globals.css";
 
@@ -31,7 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: markJs }} />
       </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        {/* Cookieless page views and three custom events (see src/lib/analytics.ts). */}
+        <Analytics />
+      </body>
     </html>
   );
 }

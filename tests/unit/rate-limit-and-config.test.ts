@@ -15,8 +15,8 @@ describe("createRateLimiter", () => {
 
 describe("presale configuration", () => {
   const full = {
-    NEXT_PUBLIC_GUMROAD_QUESTION_BANK_URL: "https://example.gumroad.com/l/bank",
-    NEXT_PUBLIC_GUMROAD_FULL_PREP_URL: "https://example.gumroad.com/l/full",
+    NEXT_PUBLIC_GUMROAD_BASIC_URL: "https://example.gumroad.com/l/bank",
+    NEXT_PUBLIC_GUMROAD_PRO_URL: "https://example.gumroad.com/l/full",
     NEXT_PUBLIC_PRESALE_DELIVERY_DATE: "March 2027",
     NEXT_PUBLIC_PRESALE_REFUND_TERMS: "Full refund until launch.",
   };
@@ -30,12 +30,10 @@ describe("presale configuration", () => {
 
   it("requires https checkout links", () => {
     expect(
-      presaleIsOpen(presaleConfig({ ...full, NEXT_PUBLIC_GUMROAD_FULL_PREP_URL: "http://x.test" })),
+      presaleIsOpen(presaleConfig({ ...full, NEXT_PUBLIC_GUMROAD_PRO_URL: "http://x.test" })),
     ).toBe(false);
     expect(
-      presaleIsOpen(
-        presaleConfig({ ...full, NEXT_PUBLIC_GUMROAD_FULL_PREP_URL: "javascript:alert(1)" }),
-      ),
+      presaleIsOpen(presaleConfig({ ...full, NEXT_PUBLIC_GUMROAD_PRO_URL: "javascript:alert(1)" })),
     ).toBe(false);
   });
 

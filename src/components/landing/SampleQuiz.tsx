@@ -5,6 +5,7 @@ import { useEffect, useState, useTransition, type CSSProperties } from "react";
 import { startQuiz, submitQuiz, type SubmitQuizResult } from "@/app/actions";
 import type { PublicQuestion } from "@/server/modules/content/question-bank";
 import { STORAGE_KEYS } from "@/lib/consent";
+import { trackEvent } from "@/lib/analytics";
 import { Gauge } from "./Gauge";
 
 type Scored = Extract<SubmitQuizResult, { status: "scored" }>;
@@ -38,6 +39,7 @@ export function SampleQuiz() {
         const res = await startQuiz();
         if (res.status === "unavailable") setState({ phase: "unavailable" });
         else {
+          trackEvent("quiz_started", { questions: res.questions.length });
           setDir("next");
           setState({
             phase: "answering",
@@ -62,6 +64,11 @@ export function SampleQuiz() {
           setError(res.message);
           return;
         }
+        trackEvent("quiz_completed", {
+          correct: res.correctCount,
+          total: res.totalCount,
+          percent: res.totalCount ? Math.round((res.correctCount / res.totalCount) * 100) : 0,
+        });
         if (res.resultId) sessionStorage.setItem(STORAGE_KEYS.quizResultId, res.resultId);
         setState({ phase: "results", score: res, includesUnreviewed });
         document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" });

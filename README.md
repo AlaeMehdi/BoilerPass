@@ -27,9 +27,9 @@ Landing-page settings in `.env` (see `.env.example`):
 
 - `SHOW_UNREVIEWED_QUESTIONS="true"` lets the free quiz use NEEDS_REVIEW drafts **in development only**, with a
   banner. Production ignores it and only ever serves VERIFIED or PUBLISHED questions.
-- `NEXT_PUBLIC_GUMROAD_QUESTION_BANK_URL`, `NEXT_PUBLIC_GUMROAD_FULL_PREP_URL`, `NEXT_PUBLIC_PRESALE_DELIVERY_DATE`,
+- `NEXT_PUBLIC_GUMROAD_BASIC_URL`, `NEXT_PUBLIC_GUMROAD_PRO_URL`, `NEXT_PUBLIC_PRESALE_DELIVERY_DATE`,
   `NEXT_PUBLIC_PRESALE_REFUND_TERMS`: the pre-order buttons appear only when all four are set (https links).
-  Otherwise pricing shows "Notify me when pre-orders open".
+  Otherwise pricing shows "Notify me when pre-orders open". See "Opening pre-orders" below.
 - `NEXT_PUBLIC_CONTACT_EMAIL`: shown in the privacy notice.
 
 ## Scripts
@@ -70,9 +70,30 @@ tests/         unit, integration, e2e
 3. **Redeploy.** The build runs `prisma migrate deploy` before `next build`. Without a database it skips the
    migrations with a warning; the page works but the waitlist can't save signups.
 4. Optional environment variables: the Gumroad links, delivery date, refund terms and contact email (see
-   `.env.example`). Never set `SHOW_UNREVIEWED_QUESTIONS` in production; it is ignored there anyway.
+   "Opening pre-orders" below). Never set `SHOW_UNREVIEWED_QUESTIONS` in production; it is ignored there anyway.
+5. **Analytics:** in the project, open **Analytics → Enable** (Web Analytics). The page already includes
+   `<Analytics />`, which counts page views without cookies. It also sends three custom events, with no personal
+   data: `quiz_started`, `quiz_completed` (score only) and `waitlist_submitted` (plan clicked, whether the visitor
+   took the quiz; never the email). Vercel shows custom events only on a paid plan (Pro); on Hobby you see page
+   views only.
 
 Every push to `main` deploys to production; other branches get preview deployments.
+
+### Opening pre-orders (Gumroad)
+
+In Vercel, **Settings → Environment Variables**, environment **Production**, add all four:
+
+| Name | Value |
+|---|---|
+| `NEXT_PUBLIC_GUMROAD_BASIC_URL` | Gumroad link of the **Question Bank, $29** product (`https://…`) |
+| `NEXT_PUBLIC_GUMROAD_PRO_URL` | Gumroad link of the **Full Prep, $49** product (`https://…`) |
+| `NEXT_PUBLIC_PRESALE_DELIVERY_DATE` | When buyers get access, for example `March 2027` |
+| `NEXT_PUBLIC_PRESALE_REFUND_TERMS` | For example `Full refund on request until launch, and for 14 days after.` |
+
+Then **Deployments → ⋯ → Redeploy**. `NEXT_PUBLIC_` values are written into the page at build time, so the
+buttons appear only after a new deployment. If any of the four is missing, or a link isn't `https`, the page keeps
+showing "Notify me when pre-orders open": nothing can be sold without a delivery date and refund terms on the page.
+The prices shown ($29, $49) are set in `src/components/landing/Pricing.tsx`; keep them equal to the Gumroad prices.
 
 ## Windows note: blocked Next.js compiler
 

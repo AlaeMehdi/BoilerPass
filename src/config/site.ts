@@ -15,8 +15,8 @@ export type PresaleConfig = {
 
 export function presaleConfig(env: Env = process.env): PresaleConfig {
   return {
-    questionBankUrl: env.NEXT_PUBLIC_GUMROAD_QUESTION_BANK_URL?.trim() || undefined,
-    fullPrepUrl: env.NEXT_PUBLIC_GUMROAD_FULL_PREP_URL?.trim() || undefined,
+    questionBankUrl: env.NEXT_PUBLIC_GUMROAD_BASIC_URL?.trim() || undefined,
+    fullPrepUrl: env.NEXT_PUBLIC_GUMROAD_PRO_URL?.trim() || undefined,
     deliveryDate: env.NEXT_PUBLIC_PRESALE_DELIVERY_DATE?.trim() || undefined,
     refundTerms: env.NEXT_PUBLIC_PRESALE_REFUND_TERMS?.trim() || undefined,
   };
