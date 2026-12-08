@@ -24,8 +24,18 @@ Newest first. Each milestone entry: what was done, tests run, open issues, decis
 false, and project rules only let a human reviewer mark questions VERIFIED or PUBLISHED. The production quiz stays
 "not open yet" until a reviewer signs off.
 
+**Production check (after deploy of 09e490a)**
+- Web Analytics is on: the analytics script and page-view beacon return 200.
+- Sample quiz shows "not open yet", as intended (no reviewed questions).
+- Waitlist sign-up with a test address (`prod-signup-test-20261208@example.com`) **failed** with the generic
+  "Something went wrong on our side" error, so nothing was stored. The database write fails in production; the most
+  likely cause is that no Neon database is connected to the Production environment (the build then skips migrations
+  and the app has no `DATABASE_URL`). Vercel logs were not accessible from this session to confirm.
+
 **Open (business)**
-- Enable Web Analytics in the Vercel dashboard; custom events appear only on Vercel Pro.
+- **Blocking for marketing**: connect Neon to the Vercel project (Storage → Neon, Production environment ticked),
+  redeploy, then repeat the test sign-up.
+- Custom analytics events appear only on Vercel Pro (page views work on Hobby).
 - Review the 10 questions (name and date of reviewer recorded in each file), then publish.
 - Gumroad products and the four environment variables, then redeploy.
 
