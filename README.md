@@ -61,6 +61,19 @@ src/server/    domain modules and database access
 tests/         unit, integration, e2e
 ```
 
+## Deploying (Vercel + Neon)
+
+1. On vercel.com, **Add New → Project** and import this GitHub repository. Keep the defaults: `vercel.json`
+   sets the framework and the build command (`node scripts/vercel-build.mjs`).
+2. In the project, **Storage → Create Database → Neon** and connect it to the project. This adds
+   `DATABASE_URL` (pooled, used by the app) and `DATABASE_URL_UNPOOLED` (direct, used for migrations).
+3. **Redeploy.** The build runs `prisma migrate deploy` before `next build`. Without a database it skips the
+   migrations with a warning; the page works but the waitlist can't save signups.
+4. Optional environment variables: the Gumroad links, delivery date, refund terms and contact email (see
+   `.env.example`). Never set `SHOW_UNREVIEWED_QUESTIONS` in production; it is ignored there anyway.
+
+Every push to `main` deploys to production; other branches get preview deployments.
+
 ## Windows note: blocked Next.js compiler
 
 On some Windows machines, Application Control (for example Smart App Control) blocks Next.js's native compiler
