@@ -1,0 +1,11 @@
+// Prisma schema. Models arrive in M2 (see docs/database-schema.md).
+// Connection URL lives in prisma.config.ts (Prisma 7).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

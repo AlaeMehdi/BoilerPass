@@ -1,0 +1,11 @@
+# Prose and content are reviewed by hand; content JSON is checked by `npm run content:validate`.
+*.md
+research/
+content/
+docs/
+src/generated/
+.next/
+node_modules/
+package-lock.json
+playwright-report/
+test-results/

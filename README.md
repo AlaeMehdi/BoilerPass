@@ -1,0 +1,60 @@
+# BoilerPass (working name)
+
+Exam-preparation platform for the **New Jersey Black Seal Low Pressure boiler operator** license. Start with
+[PROJECT_CONTEXT.md](PROJECT_CONTEXT.md); the plan is in [ROADMAP.md](ROADMAP.md) and the design in
+[TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md).
+
+## Requirements
+
+- Node.js 22 or newer (developed on 26) and npm
+- Docker Desktop (local PostgreSQL)
+- git
+
+## Getting started
+
+```powershell
+npm install
+Copy-Item .env.example .env
+npm run db:up
+npm run dev
+```
+
+The app runs at http://localhost:3000. The local database listens on port **5433** (so it doesn't clash with another
+Postgres) and has two databases: `boilerpass` (development) and `boilerpass_test` (integration tests).
+
+## Scripts
+
+| Command | Does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm run lint` · `npm run typecheck` · `npm run format:check` | Static checks (`npm run format` fixes formatting) |
+| `npm test` | Unit + integration tests (integration needs `npm run db:up`) |
+| `npm run test:unit` · `npm run test:integration` | One suite only |
+| `npm run test:e2e` | Playwright, desktop and mobile Chrome (starts the app itself) |
+| `npm run content:validate` | Validate `content/question-bank/*.json` |
+| `npm run db:up` · `npm run db:down` | Start / stop local Postgres |
+| `npm run db:migrate` | Create and apply a migration (development) |
+
+First time running end-to-end tests: `npx playwright install chromium`.
+
+## Project layout
+
+```
+content/       question authoring (JSON) and verification workflow
+docs/          database schema, API plan, development log
+research/      market, competitors, official references, licensing facts register
+prisma/        Prisma schema and migrations
+scripts/       content validation, Next.js launcher
+src/app/       Next.js routes
+src/server/    domain modules and database access
+tests/         unit, integration, e2e
+```
+
+## Windows note: blocked Next.js compiler
+
+On some Windows machines, Application Control (for example Smart App Control) blocks Next.js's native compiler
+(`@next/swc-win32-x64-msvc`). `scripts/next.mjs` detects this and runs Next with the official WebAssembly compiler
+(`@next/swc-wasm-nodejs`) and webpack instead of Turbopack. It is slower, but nothing about the machine's security
+settings is changed. Elsewhere the wrapper changes nothing. **When upgrading `next`, upgrade `@next/swc-wasm-nodejs`
+to the same exact version.**

@@ -1,0 +1,17 @@
+{
+  "license": "NJ_BLACK_SEAL_LP",
+  "syllabusStatus": "PROPOSED",
+  "note": "Proposed content categories from the project brief. Not validated against official exam or regulatory materials (see research/licensing-requirements.md F-13). Codes are used in question keys, e.g. LP-SAF-0001.",
+  "categories": [
+    { "code": "FUN", "slug": "boiler-fundamentals", "name": "Boiler Fundamentals", "sortOrder": 1 },
+    { "code": "CMP", "slug": "boiler-components", "name": "Boiler Components", "sortOrder": 2 },
+    { "code": "SAF", "slug": "boiler-safety", "name": "Boiler Safety", "sortOrder": 3 },
+    { "code": "WTR", "slug": "water-treatment", "name": "Water Treatment", "sortOrder": 4 },
+    { "code": "CMB", "slug": "combustion-and-fuel-systems", "name": "Combustion and Fuel Systems", "sortOrder": 5 },
+    { "code": "CTL", "slug": "controls-and-instruments", "name": "Boiler Controls and Instruments", "sortOrder": 6 },
+    { "code": "STM", "slug": "steam-systems", "name": "Steam Systems", "sortOrder": 7 },
+    { "code": "PRT", "slug": "pressure-and-temperature", "name": "Pressure and Temperature", "sortOrder": 8 },
+    { "code": "REG", "slug": "new-jersey-regulations", "name": "New Jersey Regulations", "sortOrder": 9 },
+    { "code": "CAL", "slug": "basic-boiler-calculations", "name": "Basic Boiler Calculations", "sortOrder": 10 }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "key": "LP-SAF-0001",
+  "license": "NJ_BLACK_SEAL_LP",
+  "category": "boiler-safety",
+  "difficulty": "easy",
+  "status": "DRAFT",
+  "version": 1,
+  "aiAssisted": false,
+  "isFreeSample": false,
+  "stem": "What is the purpose of a low-water cutoff?",
+  "options": [
+    { "text": "Control fuel pressure", "correct": false, "rationale": "TODO" },
+    { "text": "Protect the boiler when the water level becomes too low", "correct": true, "rationale": "TODO" },
+    { "text": "Increase steam pressure", "correct": false, "rationale": "TODO" },
+    { "text": "Control room temperature", "correct": false, "rationale": "TODO" }
+  ],
+  "explanation": "TODO: explain, from the cited source, what the device does and why it matters. Illustrative example from the project brief; not an official exam question and not yet verified.",
+  "sources": [],
+  "author": "TODO"
+}
