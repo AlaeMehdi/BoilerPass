@@ -1,7 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import { db } from "@/server/db";
+import { getDb } from "@/server/db";
 import {
   loadCategories,
   loadQuestionBank,
@@ -75,7 +75,7 @@ export async function submitQuiz(answers: Record<string, number>): Promise<Submi
   // Saving the result is useful for validation metrics but must never block showing the score.
   let resultId: string | null = null;
   try {
-    const saved = await saveQuizResult(db, {
+    const saved = await saveQuizResult(getDb(), {
       answers,
       correctCount: score.correctCount,
       totalCount: score.totalCount,
@@ -111,7 +111,7 @@ export async function joinWaitlist(
   if (parsed.kind === "invalid") return { status: "error", fieldErrors: parsed.fieldErrors };
 
   try {
-    await addToWaitlist(db, parsed.input);
+    await addToWaitlist(getDb(), parsed.input);
     return { status: "success" };
   } catch (e) {
     console.error("[joinWaitlist] could not save lead", e);
