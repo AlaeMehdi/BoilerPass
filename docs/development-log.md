@@ -4,6 +4,27 @@ Newest first. Each milestone entry: what was done, tests run, open issues, decis
 
 ---
 
+## 2026-12-08: First deployment (Vercel)
+
+**Done**
+- Code pushed to GitHub (`AlaeMehdi/BoilerPass`, branch `main`). Vercel project `boilerpass` imported by the owner;
+  live at https://boilerpass.vercel.app. Every push to `main` redeploys.
+- `vercel.json` + `scripts/vercel-build.mjs`: the build runs `prisma migrate deploy` (using Neon's direct URL when
+  present) before `next build`, and skips migrations with a warning when no database is connected.
+- Fix found in production: the database client was created when the server-actions module loaded, so a missing
+  `DATABASE_URL` broke every action, including the quiz. It is now created on first use (`getDb()`).
+
+**Checked live**: home page, logo, favicon, privacy page; quiz shows "isn't open yet" (correct: no reviewed
+questions yet).
+
+**Open**
+- Connect the Neon database in Vercel (Storage) and redeploy, then test one real signup.
+- Vercel Hobby plan is for non-commercial use; move to Pro before taking pre-orders.
+- The Vercel connection used here has no access to the owner's team, so build/runtime logs are checked in the
+  Vercel dashboard for now.
+
+---
+
 ## 2026-12-08: M1 landing page visual design
 
 **Done**
