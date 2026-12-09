@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { presaleConfig, presaleIsOpen } from "@/config/site";
 import type { PlanInterest } from "@/lib/consent";
 import { PlanButton } from "./PlanButton";
+import { PreorderLink } from "./PreorderLink";
 import { Tilt } from "./Tilt";
 
 type Plan = {
@@ -121,14 +122,13 @@ export function Pricing() {
                   </ul>
                   <div className="px-6 pb-6">
                     {open ? (
-                      <a
+                      <PreorderLink
+                        plan={plan.id}
                         href={checkout[plan.id]}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="press block rounded-sm bg-orange px-5 py-3.5 text-center font-bold text-navy-deep hover:bg-orange-soft"
                       >
                         Pre-order on Gumroad
-                      </a>
+                      </PreorderLink>
                     ) : (
                       <PlanButton
                         plan={plan.id}

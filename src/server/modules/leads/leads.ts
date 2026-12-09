@@ -23,6 +23,8 @@ export const waitlistSchema = z.object({
   utmSource: optionalText(100),
   utmMedium: optionalText(100),
   utmCampaign: optionalText(100),
+  /** Full referrer URL from the browser; reduced to a short label by the action before saving. */
+  referrer: optionalText(2000),
   quizResultId: optionalText(40),
 });
 
@@ -34,6 +36,8 @@ export type WaitlistInput = {
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
+  /** Short label ("reddit"), never a full URL, by the time it reaches addToWaitlist. */
+  referrer?: string;
   quizResultId?: string;
 };
 
@@ -57,6 +61,7 @@ export function parseWaitlistForm(formData: FormData): ParsedWaitlist {
     utmSource: raw("utmSource"),
     utmMedium: raw("utmMedium"),
     utmCampaign: raw("utmCampaign"),
+    referrer: raw("referrer"),
     quizResultId: raw("quizResultId"),
   });
   if (parsed.success) return { kind: "valid", input: parsed.data };
@@ -89,6 +94,7 @@ export async function addToWaitlist(db: PrismaClient, input: WaitlistInput, now 
       utmSource: input.utmSource,
       utmMedium: input.utmMedium,
       utmCampaign: input.utmCampaign,
+      referrer: input.referrer?.slice(0, 100),
     },
   });
   if (input.quizResultId) {

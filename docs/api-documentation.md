@@ -28,8 +28,29 @@ the only caller.
 | `submitQuiz(answers)` ⏱ 20/min/IP | P | Exactly 10 `{questionKey, optionKey}` pairs, each one an eligible question → score, correct answers, explanations, sources. Saves a `FreeQuizResult` (a save failure is logged and does not block the score) and returns its id. |
 | `joinWaitlist(form)` ⏱ 10/min/IP | P | Email, consent (required), plan interest, UTM, optional quiz result id. Honeypot field `company`. Idempotent on email: a repeat signup keeps the first consent record. Links the quiz result if it has no lead yet. |
 
+`startQuiz` and `submitQuiz` also take an optional `attribution` (`{ utmSource, referrer, path }`, remembered by
+the browser for the visit). `startQuiz`, `submitQuiz` and `joinWaitlist` record `quiz_started`, `quiz_completed`
+(correct, total, percent) and `waitlist_submitted` (plan as `$29`/`$49`/`none`, whether the quiz was taken) in
+`AnalyticsEvent` after the response is sent (`after()`); a failure is logged and never affects the action.
+`joinWaitlist` also accepts `referrer` and stores only a short label (`reddit`, `google`) on the lead.
+
+| Route | Access | Purpose |
+|---|---|---|
+| `POST /api/track` ⏱ 60/min/IP | P | Anonymous `page_view` or `pricing_clicked` (`plan`, `action: notify \| preorder`) sent with `navigator.sendBeacon`. Body ≤ 4 KB, validated with Zod (unknown fields dropped), same-origin only, bots skipped. Answers 204 with no body; 400/403/413/429 on bad input. |
+
 No signed quiz token: the server re-checks on submit that every answered question is eligible, so the client can't
 score questions it wasn't allowed to see. Rate limits are in memory, so they hold per server instance only.
+
+## Owner dashboard (interim, before M2 roles)
+
+| Route | Access | Purpose |
+|---|---|---|
+| `GET /admin` | password | Dashboard (period `?range=7d\|30d\|all`, default 30 days). Shows a sign-in form without a valid session. |
+| server action `adminLogin(form)` ⏱ 10/15 min/IP | P | Checks `ADMIN_PASSWORD` (≥ 12 characters, constant-time compare) and sets the `bp_admin` cookie (`HttpOnly`, `Secure` in production, `SameSite=Strict`, path `/admin`, 12 h, HMAC-signed expiry). |
+| server action `adminLogout()` | password | Clears the cookie. |
+| `GET /admin/export` | password | Every lead as CSV (UTF-8 with BOM; formula-like cells prefixed with `'`). 401 without a session. |
+
+Replaced by role-based admin (Better Auth, `ADMIN` role) when accounts arrive in M2/M3.
 
 ## Auth (M2), handled by Better Auth at `/api/auth/*`
 

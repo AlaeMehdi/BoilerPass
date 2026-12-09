@@ -5,20 +5,24 @@ import { useActionState, type CSSProperties } from "react";
 import { joinWaitlist, type WaitlistState } from "@/app/actions";
 import { STORAGE_KEYS, WAITLIST_CONSENT_TEXT } from "@/lib/consent";
 import { trackEvent } from "@/lib/analytics";
+import { getAttribution } from "@/lib/track-client";
 
 const initialState: WaitlistState = { status: "idle" };
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
-/** Adds context the visitor already gave (UTM tags, quiz result, plan clicked) before submitting. */
+/**
+ * Adds context the visitor already gave before submitting: where they first arrived from this visit
+ * (UTM tags, referrer), their quiz result and the plan they clicked.
+ */
 function addContext(formData: FormData) {
-  const params = new URLSearchParams(window.location.search);
-  for (const [param, field] of [
-    ["utm_source", "utmSource"],
-    ["utm_medium", "utmMedium"],
-    ["utm_campaign", "utmCampaign"],
+  const a = getAttribution();
+  for (const [field, value] of [
+    ["utmSource", a.utmSource],
+    ["utmMedium", a.utmMedium],
+    ["utmCampaign", a.utmCampaign],
+    ["referrer", a.referrer],
   ] as const) {
-    const v = params.get(param);
-    if (v) formData.set(field, v);
+    if (value) formData.set(field, value);
   }
   const quizResultId = sessionStorage.getItem(STORAGE_KEYS.quizResultId);
   if (quizResultId) formData.set("quizResultId", quizResultId);

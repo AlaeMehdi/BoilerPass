@@ -4,6 +4,33 @@ Newest first. Each milestone entry: what was done, tests run, open issues, decis
 
 ---
 
+## 2026-12-09: Owner dashboard (/admin) and first-party statistics
+
+Requested after the M1 freeze, to follow marketing results without Vercel Pro.
+
+**Done**
+- `AnalyticsEvent` table (migration `20261209120000_analytics_events`, also adds `Lead.referrer`): event, path,
+  source label, device, whitelisted metadata. No IP, User-Agent, email or visitor id stored; bots skipped.
+- `POST /api/track` for `page_view` and `pricing_clicked` (sendBeacon, Zod, same-origin, 60/min/IP in memory, 4 KB).
+  `quiz_started`, `quiz_completed` and `waitlist_submitted` are recorded by the server actions with `after()`, so
+  they can't be inflated from the browser and never slow the action down. Vercel Analytics events are kept.
+- The browser remembers the first source of the visit (utm tags, referrer) in sessionStorage, so quiz and sign-up
+  events and the lead are attributed to it. `/admin` page views are never counted (ours or Vercel's).
+- `/admin`: password sign-in against `ADMIN_PASSWORD` (≥ 12 characters, constant-time compare, 10 tries/15 min,
+  HMAC-signed 12 h cookie: HttpOnly, Secure in production, SameSite=Strict, path /admin). Dashboard with 4 key
+  numbers, sources (page views, sign-ups, sign-up rate), phones vs computers, latest 200 sign-ups, period filter
+  (7 days, 30 days, all) and `GET /admin/export` CSV (formula injection neutralised). noindex.
+- Privacy notice updated (what the statistics record, session storage). README section "Admin dashboard".
+
+**Tests**: lint, format, typecheck, content 11/11, unit + integration 61/61, e2e 18/18. New unit tests (attribution, CSV, session tokens), integration (`analytics.test.ts`) and
+e2e (`admin.spec.ts`: visit recorded, wrong/right password, export locked then working, sign-out).
+
+**Open**
+- Production still needs the Neon database connected (see 2026-12-08), then `ADMIN_PASSWORD` set and a redeploy.
+- Rate limits are per server instance (in memory); fine for validation traffic.
+
+---
+
 ## 2026-12-08: M1 closed and code frozen
 
 **Done**

@@ -6,6 +6,7 @@ import { startQuiz, submitQuiz, type SubmitQuizResult } from "@/app/actions";
 import type { PublicQuestion } from "@/server/modules/content/question-bank";
 import { STORAGE_KEYS } from "@/lib/consent";
 import { trackEvent } from "@/lib/analytics";
+import { attributionForEvent } from "@/lib/track-client";
 import { Gauge } from "./Gauge";
 
 type Scored = Extract<SubmitQuizResult, { status: "scored" }>;
@@ -36,7 +37,7 @@ export function SampleQuiz() {
     setError(null);
     startTransition(async () => {
       try {
-        const res = await startQuiz();
+        const res = await startQuiz(attributionForEvent());
         if (res.status === "unavailable") setState({ phase: "unavailable" });
         else {
           trackEvent("quiz_started", { questions: res.questions.length });
@@ -59,7 +60,7 @@ export function SampleQuiz() {
     setError(null);
     startTransition(async () => {
       try {
-        const res = await submitQuiz(answers);
+        const res = await submitQuiz(answers, attributionForEvent());
         if (res.status === "error") {
           setError(res.message);
           return;

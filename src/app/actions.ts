@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { getDb } from "@/server/db";
 import {
   loadCategories,
@@ -16,7 +17,13 @@ import {
   type QuizScore,
 } from "@/server/modules/content/question-bank";
 import { addToWaitlist, parseWaitlistForm, saveQuizResult } from "@/server/modules/leads/leads";
+import {
+  leadReferrer,
+  recordEventSafely,
+  type EventInput,
+} from "@/server/modules/analytics/analytics";
 import { createRateLimiter } from "@/server/rate-limit";
+import { attributionSchema, PLAN_PRICE, type Attribution } from "@/lib/traffic";
 
 // Public, unauthenticated actions for the landing page. Each one validates its own input.
 
@@ -28,16 +35,27 @@ async function clientIp(): Promise<string> {
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
 }
 
+/** Records an anonymous statistic after the response is sent, so it never slows the action down. */
+async function recordAfter(input: EventInput) {
+  const h = await headers();
+  after(() => recordEventSafely(getDb, h, input));
+}
+
 export type StartQuizResult =
   | { status: "ready"; questions: PublicQuestion[]; includesUnreviewed: boolean }
   | { status: "unavailable" };
 
-export async function startQuiz(): Promise<StartQuizResult> {
+export async function startQuiz(attribution?: Attribution): Promise<StartQuizResult> {
   const categories = loadCategories();
   const includeUnreviewed = unreviewedAllowed();
   const quiz = selectFreeQuiz(loadQuestionBank(questionBankDir(), categories), includeUnreviewed);
   if (quiz.length === 0) return { status: "unavailable" };
   const questions = quiz.map((q) => toPublicQuestion(q, categories));
+  await recordAfter({
+    event: "quiz_started",
+    attribution: attributionSchema.parse(attribution),
+    metadata: { questions: questions.length },
+  });
   return { status: "ready", questions, includesUnreviewed: questions.some((q) => q.isUnreviewed) };
 }
 
@@ -45,7 +63,10 @@ export type SubmitQuizResult =
   | ({ status: "scored"; resultId: string | null } & QuizScore)
   | { status: "error"; message: string };
 
-export async function submitQuiz(answers: Record<string, number>): Promise<SubmitQuizResult> {
+export async function submitQuiz(
+  answers: Record<string, number>,
+  attribution?: Attribution,
+): Promise<SubmitQuizResult> {
   if (!quizLimiter(await clientIp())) {
     return { status: "error", message: "Too many attempts. Please wait a minute and try again." };
   }
@@ -86,6 +107,16 @@ export async function submitQuiz(answers: Record<string, number>): Promise<Submi
     console.error("[submitQuiz] could not save quiz result", e);
   }
 
+  await recordAfter({
+    event: "quiz_completed",
+    attribution: attributionSchema.parse(attribution),
+    metadata: {
+      correct: score.correctCount,
+      total: score.totalCount,
+      percent: score.totalCount ? Math.round((score.correctCount / score.totalCount) * 100) : 0,
+    },
+  });
+
   return { status: "scored", resultId, ...score };
 }
 
@@ -110,8 +141,21 @@ export async function joinWaitlist(
   if (parsed.kind === "bot") return { status: "success" };
   if (parsed.kind === "invalid") return { status: "error", fieldErrors: parsed.fieldErrors };
 
+  const input = parsed.input;
+  const h = await headers();
+  const fullReferrer = input.referrer;
+  input.referrer = leadReferrer(fullReferrer, h.get("host"));
+
   try {
-    await addToWaitlist(getDb(), parsed.input);
+    await addToWaitlist(getDb(), input);
+    await recordAfter({
+      event: "waitlist_submitted",
+      attribution: { utmSource: input.utmSource, referrer: fullReferrer, path: "/" },
+      metadata: {
+        plan: input.planInterest ? PLAN_PRICE[input.planInterest] : "none",
+        tookQuiz: !!input.quizResultId,
+      },
+    });
     return { status: "success" };
   } catch (e) {
     console.error("[joinWaitlist] could not save lead", e);

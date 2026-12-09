@@ -157,12 +157,20 @@ Built in M1 (migration `20261208145425_m1_leads_and_quiz_results`).
 
 **Lead**: `email` (unique), `consent` (bool), `consentText` (the exact wording shown), `consentAt`, `planInterest`
 (nullable: `question-bank` or `full-prep`), `source`, `utmSource`, `utmMedium`, `utmCampaign`, `licenseInterest`
-(default `NJ_BLACK_SEAL_LP`), `unsubscribedAt`.
+(default `NJ_BLACK_SEAL_LP`), `referrer` (short label of the referring site when there were no UTM tags, e.g. `reddit`;
+never a full URL; added in `20261209120000_analytics_events`), `unsubscribedAt`.
 
 **FreeQuizResult**: `leadId` (nullable, set null if the lead is deleted), `questionKeys` (text[]), `answers` (JSONB),
 `correctCount`, `totalCount`, `includedUnreviewed` (true when the quiz used draft questions in local dev),
 `completedAt`. The planned `anonId` was dropped: the result id is kept in the browser session and sent with the
 waitlist form instead.
+
+**AnalyticsEvent** (migration `20261209120000_analytics_events`): anonymous visit statistics for `/admin`.
+`event` (`page_view`, `quiz_started`, `quiz_completed`, `waitlist_submitted`, `pricing_clicked`; validated in
+`src/lib/traffic.ts`, stored as text so new events need no migration), `path` (no query string), `source`
+(`utm_source`, else a referrer label, else `direct`), `device` (`mobile`/`desktop` from the User-Agent), `metadata`
+(JSONB, whitelisted per event: quiz score or plan), `createdAt`. Indexes on `(event, createdAt)` and `createdAt`.
+No IP address, User-Agent, email or visitor id is stored.
 
 ## Audit
 

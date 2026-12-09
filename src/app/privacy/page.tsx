@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Launch list:</strong> your email address, the consent you gave and when, which
             plan you were looking at (if any), and the campaign link you arrived from (UTM tags), if
-            any.
+            any, or else the site you came from as a short label (for example &ldquo;reddit&rdquo;).
           </li>
           <li>
             <strong>Free quiz:</strong> which questions you were shown, your answers and your score.
@@ -28,10 +28,19 @@ export default function PrivacyPage() {
             in which case the result is linked to your email.
           </li>
           <li>
-            <strong>Visit statistics:</strong> Vercel Web Analytics counts page views and three
-            actions (starting the quiz, finishing it with its score, and joining the list with the
-            plan you looked at). It uses no cookies, doesn&rsquo;t identify you across sites, and
-            never receives your email address.
+            <strong>Visit statistics:</strong> we record anonymous page views and a few actions
+            (starting the quiz, finishing it with its score, joining the list with the plan you
+            looked at, clicking an offer). Each record holds only the page, the site or campaign you
+            came from as a short label (for example &ldquo;reddit&rdquo;), and whether you use a
+            phone or a computer. We don&rsquo;t store your IP address or your email with these
+            records, and they use no cookies. Your browser keeps where you came from in session
+            storage until you close the tab, so later actions in the same visit are counted for that
+            source.
+          </li>
+          <li>
+            <strong>Vercel Web Analytics:</strong> our host also counts page views and the same
+            actions without cookies. It doesn&rsquo;t identify you across sites and never receives
+            your email address.
           </li>
         </ul>
         <p className="mt-3">

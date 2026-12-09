@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { defineConfig, devices } from "@playwright/test";
+import { E2E_ADMIN_PASSWORD } from "./tests/e2e/constants";
 
 const PORT = 3100;
 const baseURL = `http://localhost:${PORT}`;
@@ -31,6 +32,8 @@ export default defineConfig({
       DATABASE_URL: testDatabaseUrl,
       QUESTION_BANK_DIR: "tests/fixtures/question-bank",
       SHOW_UNREVIEWED_QUESTIONS: "false",
+      // Test-only value for the /admin end-to-end test; production uses its own ADMIN_PASSWORD.
+      ADMIN_PASSWORD: E2E_ADMIN_PASSWORD,
     },
   },
 });

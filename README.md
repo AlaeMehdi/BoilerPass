@@ -77,7 +77,29 @@ tests/         unit, integration, e2e
    took the quiz; never the email). Vercel shows custom events only on a paid plan (Pro); on Hobby you see page
    views only.
 
+6. **Admin dashboard:** add `ADMIN_PASSWORD` (see "Admin dashboard" below) and redeploy.
+
 Every push to `main` deploys to production; other branches get preview deployments.
+
+### Admin dashboard (`/admin`)
+
+`/admin` shows page views, quiz starts and completions (with the average score), launch-list sign-ups ($29 vs $49),
+clicks on the offers, traffic sources, phones vs computers, and the list of sign-ups with an **Export CSV** button.
+
+In Vercel, **Settings → Environment Variables**, environment **Production**, add:
+
+| Name | Value |
+|---|---|
+| `ADMIN_PASSWORD` | A long random password, at least 12 characters. Mark it **Sensitive**. |
+
+Then **Redeploy**. Without it (or with a shorter value) `/admin` stays locked. Signing in sets an `HttpOnly`,
+`Secure`, `SameSite=Strict` cookie for 12 hours that holds a signature, not the password; changing
+`ADMIN_PASSWORD` signs everyone out. Login attempts are limited to 10 per 15 minutes per address.
+
+The numbers come from the `AnalyticsEvent` table (anonymous: path, source label, device; no IP address, no email,
+no cookie). To see where visitors come from, share links with a source tag, for example
+`https://boilerpass.vercel.app/?utm_source=reddit` or `?utm_source=whatsapp` (WhatsApp usually sends no referrer, so
+untagged links show up as "direct").
 
 ### Opening pre-orders (Gumroad)
 

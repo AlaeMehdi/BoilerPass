@@ -28,6 +28,8 @@ model Lead {
   utmSource       String?
   utmMedium       String?
   utmCampaign     String?
+  /// Site they arrived from when there were no UTM tags, as a short label ("reddit", "google", "direct"). Never a full URL.
+  referrer        String?
   unsubscribedAt  DateTime?
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
@@ -49,4 +51,24 @@ model FreeQuizResult {
   completedAt        DateTime @default(now())
 
   @@index([leadId])
+}
+
+/// One anonymous visit statistic: a page view or an action. No IP address, no email, no visitor id.
+/// Read by the /admin dashboard (src/server/modules/analytics).
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  /// One of ANALYTICS_EVENTS in src/lib/traffic.ts (page_view, quiz_started, quiz_completed, waitlist_submitted, pricing_clicked).
+  event     String
+  /// Page path without query string, e.g. "/" or "/privacy".
+  path      String
+  /// utm_source if present, otherwise a short referrer label ("reddit", "whatsapp", "google") or "direct".
+  source    String
+  /// "mobile" or "desktop", from the User-Agent header.
+  device    String
+  /// Small, whitelisted details only: quiz score ({ correct, total, percent }) or plan ({ plan: "$29" | "$49" }).
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([event, createdAt])
+  @@index([createdAt])
 }

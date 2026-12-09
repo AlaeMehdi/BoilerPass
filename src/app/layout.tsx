@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { Atkinson_Hyperlegible_Next, Big_Shoulders } from "next/font/google";
+import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import "./globals.css";
 
 // Headings: condensed and industrial. Body: chosen for unambiguous letters and numerals on phones.
@@ -34,8 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         {children}
-        {/* Cookieless page views and three custom events (see src/lib/analytics.ts). */}
-        <Analytics />
+        {/* Cookieless page views: Vercel Web Analytics and our own anonymous statistics (/admin). */}
+        <SiteAnalytics />
       </body>
     </html>
   );

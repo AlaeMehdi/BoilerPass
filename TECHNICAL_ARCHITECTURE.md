@@ -188,6 +188,9 @@ BoilerPass/
 - Secrets only in environment variables; `.env` git-ignored; `.env.example` committed.
 - Audit log for content status changes, role changes and access grants.
 - Security headers (CSP, HSTS, frame-ancestors) set in Next.js config.
+- Interim (M1): `/admin` is a single-owner dashboard behind `ADMIN_PASSWORD` (`src/server/admin-auth.ts`), with an
+  HMAC-signed, HttpOnly, SameSite=Strict session cookie and a login rate limit. It is replaced by role checks when
+  accounts arrive. First-party statistics (`AnalyticsEvent`) store no IP address or personal data.
 
 ## 8. Testing strategy
 
