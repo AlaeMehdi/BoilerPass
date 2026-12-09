@@ -4,6 +4,22 @@ Newest first. Each milestone entry: what was done, tests run, open issues, decis
 
 ---
 
+## 2026-12-09: Production database connected
+
+- Neon installed through the Vercel integration (Free plan) with the custom prefix `BOILERPASS_`, so production had
+  `BOILERPASS_DATABASE_URL` instead of `DATABASE_URL` and every write failed. The app and the build's migration step
+  now accept both names (`src/server/database-url.ts`, `scripts/vercel-build.mjs`); unit tests cover the order.
+- Production check after deploy: waitlist sign-up with `prod-signup-test-20261209@example.com` (visit tagged
+  `utm_source=prod-check-20261209`) showed the success message, so the row was written. To delete it from the Neon SQL
+  editor: `DELETE FROM "Lead" WHERE email = 'prod-signup-test-20261209@example.com';` and
+  `DELETE FROM "AnalyticsEvent" WHERE source = 'prod-check-20261209';`.
+- `ADMIN_PASSWORD` is set in Production; `/admin` shows the sign-in form.
+- A separate Neon project (`icy-smoke-38401650`) was linked locally with the Neon CLI before the integration was
+  installed; production doesn't use it. Neon agent skills (`neon`, `neon-postgres`) and the Neon MCP server (OAuth)
+  were installed for Claude Code.
+
+---
+
 ## 2026-12-09: Owner dashboard (/admin) and first-party statistics
 
 Requested after the M1 freeze, to follow marketing results without Vercel Pro.
