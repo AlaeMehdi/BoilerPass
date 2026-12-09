@@ -1,6 +1,7 @@
 import { EligibilityChecklist } from "@/components/landing/EligibilityChecklist";
 import { Hero } from "@/components/landing/Hero";
 import { MobileActionBar } from "@/components/landing/MobileActionBar";
+import { OnTheJob } from "@/components/landing/OnTheJob";
 import { Pricing } from "@/components/landing/Pricing";
 import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
 import { SampleQuiz } from "@/components/landing/SampleQuiz";
@@ -16,6 +17,7 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
+        <OnTheJob />
         <EligibilityChecklist checkedOn={FACTS_CHECKED_ON} />
         <SampleQuiz />
         <Pricing />

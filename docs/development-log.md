@@ -4,6 +4,16 @@ Newest first. Each milestone entry: what was done, tests run, open issues, decis
 
 ---
 
+## 2026-12-09: Trade photos on the landing page
+
+- New section `OnTheJob` under the hero: three free Unsplash photos (Unsplash License, commercial use allowed),
+  self-hosted in `public/photos/` and served through `next/image` (no third-party request, so the privacy notice is
+  unchanged). Photographers: ThisisEngineering, Hakan Çınar, Raymond Sime; each photo is credited with a link.
+- The photos show the trade, not BoilerPass users: no names, quotes or results attached to them. The technician photo
+  was cropped to drop a company logo on the vest.
+- The copy names only topics that exist in `content/categories` (controls, safety, water treatment, NJ regulations).
+- Tests: lint, typecheck, unit + integration 63/63, e2e 18/18. Checked at desktop and mobile widths.
+
 ## 2026-12-09: Production database connected
 
 - Neon installed through the Vercel integration (Free plan) with the custom prefix `BOILERPASS_`, so production had
